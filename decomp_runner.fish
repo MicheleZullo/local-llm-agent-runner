@@ -1,0 +1,17 @@
+#!/usr/bin/env fish
+cd ~/Applications/skyrim_decomp
+while true
+    git checkout main >/dev/null 2>&1
+    git fetch upstream >/dev/null 2>&1
+    git reset --hard upstream/main >/dev/null 2>&1
+    git clean -fd >/dev/null 2>&1
+    set -l next_out (./sr next --max-size 120 2>&1)
+    if string match -q "*claimable now: 0 claimable*" -- $next_out
+        echo "[$(date +%H:%M:%S)] Aktuell 0 freie Funktionen unter 120B – warte 60s..."
+        sleep 60
+        continue
+    end
+    echo "=== Freie Funktion gefunden! Starte Durchlauf: $(date) ==="
+    opencode run --print-logs "Run ./sr next --max-size 120 first and pick the SMALLEST unclaimed function (lowest byte size) shown in the output without give-ups. Claim and start it with ./sr claim <rva> --model qwen3:30b-a3b and ./sr start <rva> --profile cheap. Edit ONLY files inside reconstruction/ (NEVER touch tools/ or create verifier/ or new header files with different casing). Ensure the leading comment of the .cpp file has '// Code origin: original reconstruction from the pinned image listing', match it with ./sr compare (max 5 tries), and submit immediately with ./sr submit --drafted-by 'michele, assisted by qwen3:30b-a3b'. Do not ask questions."
+    sleep 5
+end
