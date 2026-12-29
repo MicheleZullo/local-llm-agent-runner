@@ -33,3 +33,7 @@ A fault-tolerant Fish shell orchestration loop for running local coding agents (
    chmod +x decomp_runner.fish
    ./decomp_runner.fish
    ```
+
+## Enterprise Security & Compliance
+- **English:** See [SECURITY_BLUEPRINT.md](./SECURITY_BLUEPRINT.md) for guidelines on **Data Leakage Prevention**, **Docker Sandbox Isolation**, and **ISO 27001 / revDSG** alignment.
+- **Deutsch:** Siehe [SECURITY_BLUEPRINT.de.md](./SECURITY_BLUEPRINT.de.md) für Richtlinien zu **Datenschutz (revDSG)**, **Docker-Sandbox-Isolation** und **ISO 27001**.
