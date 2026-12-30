@@ -6,15 +6,16 @@ A privacy-first, locally hosted AI coding and automation platform built on **Oll
 
 - **100% Sovereign Local Execution:** Runs open-weight models (tuned for 24 GB VRAM GPUs) strictly over local loopback (`127.0.0.1`), preventing any outbound data leakage.
 - **Hardened Container Sandbox (`Dockerfile` / `docker-compose.yml`):** Isolates coding agents in a non-root, read-only container mounted exclusively to a single target project directory.
-- **Fault-Tolerant Task Orchestration (`decomp_runner.fish`):** Outer shell loop with clean context resets, Git state hygiene, and idle-aware polling.
+- **One-Command Sandbox Launcher (opencode-box.fish):** Convenient Fish shell helper that launches the isolated container directly inside any active project directory.
 - **Governance & Guardrails (`AGENTS.md` / `SECURITY_BLUEPRINT`):** Enforces strict agent boundaries and audit-ready security documentation in English and German.
 
 ## Repository Structure
 
 - `Dockerfile` & `docker-compose.yml` – Hardened, read-only sandbox environment for running OpenCode safely against a single workspace.
+- `opencode-box.fish` – Fish shell helper to launch the sandbox from any workspace.
 - `opencode.json.example` – Hardened local Ollama provider configuration with cloud sharing explicitly disabled (`"share": "disabled"`).
+- `AGENTS.md` – General safety rules and guardrails for coding agents.
 - `SECURITY_BLUEPRINT.md` & `SECURITY_BLUEPRINT.de.md` – Enterprise governance guidelines covering data protection, network isolation, and compliance.
-- `decomp_runner.fish` & `AGENTS.md` – Autonomous shell loop and prompt guardrails for automated repository tasks.
 
 ## Quick Start (Isolated Sandbox)
 
@@ -33,3 +34,5 @@ A privacy-first, locally hosted AI coding and automation platform built on **Oll
    ```fish
    PROJECT_DIR=/path/to/your/project UID=(id -u) GID=(id -g) docker compose run --rm opencode-sandbox
    ```
+   
+   Alternatively, install the Fish shell helper (cp opencode-box.fish ~/.config/fish/functions/) and simply run opencode-box inside any project directory.
